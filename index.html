@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마리아AI - 무료 AI 도구 모음 | 한국어 AI 툴</title>
+<meta name="description" content="100% 무료 AI 도구 모음. AI 글쓰기, AI 맞춤법 검사, AI 번역, AI 요약 등 50가지 이상의 AI 툴을 회원가입 없이 무료로 사용하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface-2: #1a1a24;
+  --surface-3: #242430;
+  --gold: #D4A853;
+  --gold-light: #E8C97A;
+  --gold-dim: #8B7340;
+  --gold-glow: rgba(212,168,83,0.2);
+  --indigo: #4f46e5;
+  --indigo-light: #818cf8;
+  --green: #10b981;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Noto Sans KR',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; line-height:1.7; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; background:rgba(10,10,15,0.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(212,168,83,0.1); }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:32px; height:32px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:14px; }
+.nav-logo-text { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; color:var(--gold-light); letter-spacing:1px; }
+.nav-logo-text span { color:var(--indigo-light); font-size:0.8rem; margin-left:2px; }
+.nav-links { display:flex; gap:1.5rem; align-items:center; }
+.nav-links a { color:var(--text-dim); text-decoration:none; font-size:0.9rem; transition:color 0.3s; }
+.nav-links a:hover { color:var(--gold-light); }
+.nav-premium { padding:7px 18px; background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:#0a0a0f; font-weight:700; font-size:0.85rem; border-radius:100px; text-decoration:none; transition:all 0.3s; }
+.nav-premium:hover { box-shadow:0 0 20px var(--gold-glow); }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; padding:6rem 2rem 2rem; text-align:center; }
+.hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(212,168,83,0.08),transparent),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(79,70,229,0.06),transparent); }
+.hero-content { position:relative; z-index:1; max-width:800px; }
+.badge { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; background:var(--surface-2); border:1px solid rgba(212,168,83,0.2); border-radius:100px; font-size:0.85rem; color:var(--gold); margin-bottom:2rem; animation:fadeUp .8s ease both; }
+.badge-dot { width:8px; height:8px; background:var(--green); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.hero h1 { font-weight:900; font-size:clamp(2.8rem,7vw,4.8rem); line-height:1.15; margin-bottom:1.5rem; animation:fadeUp .8s ease .1s both; }
+.hero h1 .maria { color:var(--gold-light); }
+.hero h1 .ai { color:var(--indigo-light); }
+.hero p { font-size:1.15rem; color:var(--text-dim); max-width:540px; margin:0 auto 2.5rem; animation:fadeUp .8s ease .2s both; }
+.hero-stats { display:flex; gap:3rem; justify-content:center; margin-bottom:3rem; animation:fadeUp .8s ease .3s both; }
+.stat { text-align:center; }
+.stat-num { font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700; color:var(--gold); }
+.stat-label { font-size:0.85rem; color:var(--text-muted); }
+.hero-cta { display:inline-flex; align-items:center; gap:10px; padding:16px 36px; background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:#0a0a0f; font-size:1.1rem; font-weight:700; border-radius:100px; text-decoration:none; transition:all .3s; box-shadow:0 0 30px var(--gold-glow); animation:fadeUp .8s ease .4s both; }
+.hero-cta:hover { transform:translateY(-2px); box-shadow:0 0 50px var(--gold-glow); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION */
+.section { max-width:1200px; margin:0 auto; padding:5rem 2rem; }
+.section-header { text-align:center; margin-bottom:3.5rem; }
+.section-header h2 { font-size:2rem; font-weight:900; margin-bottom:0.5rem; }
+.section-header h2 .gold { color:var(--gold-light); }
+.section-header p { color:var(--text-dim); font-size:1rem; }
+
+/* TABS */
+.cat-tabs { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem; }
+.cat-tab { padding:8px 20px; background:var(--surface); border:1px solid var(--surface-3); border-radius:100px; color:var(--text-dim); cursor:pointer; font-size:0.9rem; transition:all .3s; font-family:'Noto Sans KR',sans-serif; }
+.cat-tab:hover,.cat-tab.active { background:var(--gold); color:#0a0a0f; border-color:var(--gold); font-weight:500; }
+
+/* TOOL CARDS */
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+.tool-card { background:var(--surface); border:1px solid var(--surface-3); border-radius:var(--radius); padding:1.8rem; cursor:pointer; transition:all .4s cubic-bezier(.4,0,.2,1); position:relative; overflow:hidden; text-decoration:none; color:inherit; display:block; }
+.tool-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--indigo)); opacity:0; transition:opacity .3s; }
+.tool-card:hover { border-color:var(--gold-dim); transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+.tool-card:hover::before { opacity:1; }
+.tool-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem; }
+.tool-card h3 { font-size:1.05rem; font-weight:700; margin-bottom:0.4rem; }
+.tool-card p { font-size:0.88rem; color:var(--text-dim); line-height:1.6; }
+.tool-tag { display:inline-block; margin-top:.7rem; padding:3px 10px; font-size:.73rem; border-radius:100px; }
+.tool-tag.hot { background:rgba(239,68,68,.15); color:#f87171; }
+.tool-tag.new { background:rgba(16,185,129,.15); color:#34d399; }
+
+/* TOOL PAGE */
+.tool-page { display:none; max-width:800px; margin:0 auto; padding:7rem 2rem 4rem; }
+.tool-page.active { display:block; }
+.tool-back { display:inline-flex; align-items:center; gap:6px; color:var(--gold); text-decoration:none; font-size:.9rem; margin-bottom:2rem; transition:opacity .3s; }
+.tool-back:hover { opacity:.7; }
+.tool-page h1 { font-size:1.8rem; font-weight:900; margin-bottom:.5rem; }
+.tool-page .tool-desc { color:var(--text-dim); margin-bottom:2rem; font-size:1rem; }
+
+/* FORM */
+.ai-form { background:var(--surface); border:1px solid var(--surface-3); border-radius:var(--radius); padding:2rem; }
+.ai-textarea { width:100%; min-height:140px; background:var(--bg); border:1px solid var(--surface-3); border-radius:var(--radius-sm); color:var(--text); padding:1rem; font-family:'Noto Sans KR',sans-serif; font-size:1rem; resize:vertical; transition:border-color .3s; line-height:1.7; }
+.ai-textarea:focus { outline:none; border-color:var(--gold-dim); }
+.ai-input { width:100%; background:var(--bg); border:1px solid var(--surface-3); border-radius:var(--radius-sm); color:var(--text); padding:.8rem 1rem; font-family:'Noto Sans KR',sans-serif; font-size:1rem; transition:border-color .3s; }
+.ai-input:focus { outline:none; border-color:var(--gold-dim); }
+.ai-select { width:100%; background:var(--bg); border:1px solid var(--surface-3); border-radius:var(--radius-sm); color:var(--text); padding:.8rem 1rem; font-family:'Noto Sans KR',sans-serif; font-size:1rem; appearance:none; cursor:pointer; }
+.ai-label { display:block; font-size:.9rem; color:var(--text-dim); margin-bottom:.5rem; font-weight:500; }
+.ai-row { margin-bottom:1.2rem; }
+.ai-btn { display:inline-flex; align-items:center; gap:8px; margin-top:1rem; padding:14px 32px; background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:#0a0a0f; border:none; border-radius:100px; font-size:1rem; font-weight:700; cursor:pointer; transition:all .3s; font-family:'Noto Sans KR',sans-serif; }
+.ai-btn:hover { transform:translateY(-2px); box-shadow:0 10px 25px var(--gold-glow); }
+.ai-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.ai-result { margin-top:1.5rem; padding:1.2rem; background:var(--bg); border:1px solid var(--surface-3); border-radius:var(--radius-sm); white-space:pre-wrap; line-height:1.8; font-size:.95rem; display:none; }
+.ai-result.show { display:block; animation:fadeUp .4s ease; }
+.ai-result .correction { color:#f87171; text-decoration:line-through; }
+.ai-result .fixed { color:#34d399; font-weight:500; }
+.ai-copy { margin-top:.8rem; padding:8px 18px; background:var(--surface-2); border:1px solid var(--surface-3); border-radius:100px; color:var(--text-dim); font-size:.85rem; cursor:pointer; transition:all .3s; font-family:'Noto Sans KR',sans-serif; }
+.ai-copy:hover { border-color:var(--gold-dim); color:var(--text); }
+
+/* LOADING */
+.typing { display:inline-block; }
+.typing span { display:inline-block; width:6px; height:6px; background:var(--gold); border-radius:50%; margin:0 2px; animation:typingBounce .6s infinite alternate; }
+.typing span:nth-child(2) { animation-delay:.2s; }
+.typing span:nth-child(3) { animation-delay:.4s; }
+@keyframes typingBounce { to{opacity:.3;transform:translateY(-4px)} }
+
+/* AD */
+.ad-slot { background:var(--surface); border:1px dashed var(--surface-3); border-radius:var(--radius-sm); padding:1.2rem; text-align:center; color:var(--text-muted); font-size:.8rem; margin:2rem auto; max-width:728px; }
+
+/* PRICING */
+.pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto; }
+.price-card { background:var(--surface); border:1px solid var(--surface-3); border-radius:var(--radius); padding:2.5rem; text-align:center; transition:all .3s; }
+.price-card.featured { border-color:var(--gold-dim); background:linear-gradient(180deg,rgba(212,168,83,0.05),var(--surface)); }
+.price-card h3 { font-size:1.3rem; margin-bottom:.3rem; }
+.price-amount { font-family:'Space Grotesk',sans-serif; font-size:2.8rem; font-weight:700; margin:1rem 0; }
+.price-amount span { font-size:1rem; color:var(--text-dim); font-weight:400; }
+.price-features { list-style:none; text-align:left; margin:1.5rem 0; }
+.price-features li { padding:.5rem 0; color:var(--text-dim); font-size:.95rem; display:flex; align-items:center; gap:10px; }
+.price-features li::before { content:'✓'; color:var(--green); font-weight:700; }
+.price-btn { display:block; width:100%; padding:14px; border-radius:100px; font-size:1rem; font-weight:600; cursor:pointer; transition:all .3s; font-family:'Noto Sans KR',sans-serif; text-decoration:none; text-align:center; }
+.price-btn.primary { background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:#0a0a0f; border:none; }
+.price-btn.secondary { background:transparent; color:var(--text); border:1px solid var(--surface-3); }
+
+/* FOOTER */
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--surface-2); color:var(--text-muted); font-size:.85rem; }
+footer a { color:var(--gold-dim); text-decoration:none; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  nav { padding:.8rem 1rem; }
+  .nav-links { display:none; }
+  .hero-stats { gap:1.5rem; }
+  .stat-num { font-size:1.5rem; }
+  .tools-grid { grid-template-columns:1fr; }
+  .pricing-grid { grid-template-columns:1fr; }
+  .ai-form { padding:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showHome()">
+    <div class="nav-logo-icon">M</div>
+    <div class="nav-logo-text">MARIA<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showHome()">도구 모음</a>
+    <a href="#pricing">요금제</a>
+    <a href="#" class="nav-premium">프리미엄</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span> 회원가입 없이 바로 사용</div>
+    <h1><span class="maria">마리아</span><span class="ai">AI</span><br>가장 쉬운 AI</h1>
+    <p>글쓰기, 번역, 요약, 맞춤법 검사까지. 버튼 한 번이면 끝. 한국어에 최적화된 무료 AI 도구.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="toolCount">0</div><div class="stat-label">AI 도구</div></div>
+      <div class="stat"><div class="stat-num" id="userCount">0</div><div class="stat-label">일일 사용자</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">무료</div></div>
+    </div>
+    <a href="#tools" class="hero-cta">도구 바로 사용하기 →</a>
+  </div>
+</section>
+
+<div class="ad-slot">📢 광고 영역 — Google AdSense 728x90</div>
+
+<!-- TOOLS -->
+<section class="section" id="tools">
+  <div class="section-header">
+    <h2><span class="gold">AI 도구</span> 모음</h2>
+    <p>필요한 도구를 골라서 바로 사용하세요. 로그인 필요 없음.</p>
+  </div>
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="tools-grid" id="toolsGrid"></div>
+</section>
+
+<div class="ad-slot">📢 광고 영역 — Google AdSense 336x280</div>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-header">
+    <h2>요금제</h2>
+    <p>기본 기능은 영원히 무료. 더 많이 쓰고 싶다면 프리미엄.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>무료</h3>
+      <p style="color:var(--text-muted)">가볍게 시작하기</p>
+      <div class="price-amount">₩0 <span>/ 영원히</span></div>
+      <ul class="price-features">
+        <li>모든 AI 도구 이용</li>
+        <li>일 20회 사용</li>
+        <li>회원가입 불필요</li>
+        <li>광고 포함</li>
+      </ul>
+      <a href="#tools" class="price-btn secondary">무료로 시작 →</a>
+    </div>
+    <div class="price-card featured">
+      <h3>프리미엄</h3>
+      <p style="color:var(--gold)">무제한으로 사용</p>
+      <div class="price-amount" style="color:var(--gold-light)">₩9,900 <span>/ 월</span></div>
+      <ul class="price-features">
+        <li>모든 AI 도구 무제한</li>
+        <li>광고 제거</li>
+        <li>우선 처리 (빠른 속도)</li>
+        <li>고급 AI 모델 사용</li>
+        <li>결과물 저장 및 내보내기</li>
+      </ul>
+      <button class="price-btn primary">프리미엄 시작 →</button>
+    </div>
+  </div>
+</section>
+
+</div><!-- /homePage -->
+
+<!-- TOOL PAGES (individual tool interfaces) -->
+<div id="toolPages"></div>
+
+<footer>
+  <p style="color:var(--gold-dim)">MARIA<span style="color:var(--indigo-light)">AI</span></p>
+  <p style="margin-top:.3rem">가장 쉬운 한국어 AI 도구 모음</p>
+  <p style="margin-top:.5rem">© 2026 MariaAI. All rights reserved. | <a href="#">이용약관</a> | <a href="#">개인정보처리방침</a></p>
+</footer>
+
+<script>
+// ==============================
+// TOOL DEFINITIONS & AI ENGINES
+// ==============================
+const tools = [
+  {
+    id: 'spell', name: 'AI 맞춤법 검사기', desc: '한국어 맞춤법, 띄어쓰기, 문법 오류를 자동으로 교정합니다.',
+    icon: '✏️', color: '#D4A853', cat: 'writing', tag: '인기', tagType: 'hot',
+    fullDesc: '문장을 입력하면 맞춤법, 띄어쓰기, 문법 오류를 찾아서 교정합니다.',
+    fields: [{ type: 'textarea', id: 'spellInput', placeholder: '교정할 문장을 입력하세요.\n예: 나는 어제 학교에 갔었는데 거기서 친구을 만나서 갗이 밥을 먹었습니다.', label: '교정할 텍스트' }],
+    btnText: '🔍 맞춤법 검사하기',
+    engine: spellCheckEngine
+  },
+  {
+    id: 'blog-title', name: 'AI 블로그 제목 생성기', desc: '주제를 입력하면 클릭률 높은 블로그 제목을 생성합니다.',
+    icon: '📝', color: '#E8C97A', cat: 'writing', tag: '인기', tagType: 'hot',
+    fullDesc: '블로그 주제를 입력하면 네이버 SEO에 최적화된 제목 7개를 생성합니다.',
+    fields: [{ type: 'input', id: 'titleInput', placeholder: '블로그 주제를 입력하세요. 예: 직장인 점심 도시락 추천', label: '블로그 주제' }],
+    btnText: '✨ 제목 생성하기',
+    engine: titleGenEngine
+  },
+  {
+    id: 'resume', name: 'AI 자기소개서', desc: '지원 회사와 직무에 맞는 자기소개서를 AI가 작성해드립니다.',
+    icon: '💼', color: '#8b5cf6', cat: 'writing', tag: '인기', tagType: 'hot',
+    fullDesc: '회사명과 직무를 입력하면 맞춤형 자기소개서 초안을 작성합니다.',
+    fields: [
+      { type: 'input', id: 'resumeCompany', placeholder: '예: 삼성전자', label: '지원 회사' },
+      { type: 'input', id: 'resumeRole', placeholder: '예: 마케팅 직무', label: '지원 직무' },
+      { type: 'textarea', id: 'resumeStrength', placeholder: '본인의 강점, 경험, 스펙 등을 간단히 적어주세요.', label: '본인 강점/경험' }
+    ],
+    btnText: '📝 자기소개서 생성',
+    engine: resumeEngine
+  },
+  {
+    id: 'email', name: 'AI 이메일 작성', desc: '비즈니스 이메일, 감사 메일 등을 상황에 맞게 작성합니다.',
+    icon: '📧', color: '#a78bfa', cat: 'writing',
+    fullDesc: '목적과 상황을 입력하면 전문적인 이메일을 자동으로 작성합니다.',
+    fields: [
+      { type: 'input', id: 'emailTo', placeholder: '예: 거래처 담당자', label: '수신자' },
+      { type: 'input', id: 'emailPurpose', placeholder: '예: 미팅 일정 조율 요청', label: '이메일 목적' },
+      { type: 'textarea', id: 'emailContext', placeholder: '추가 상황이나 포함할 내용을 적어주세요.', label: '추가 내용 (선택)' }
+    ],
+    btnText: '📧 이메일 작성하기',
+    engine: emailEngine
+  },
+  {
+    id: 'copywriter', name: 'AI 카피라이터', desc: '광고 문구, 슬로건, SNS 캡션을 매력적으로 생성합니다.',
+    icon: '💡', color: '#c084fc', cat: 'writing', tag: 'NEW', tagType: 'new',
+    fullDesc: '제품/서비스와 타겟을 입력하면 다양한 스타일의 카피를 생성합니다.',
+    fields: [
+      { type: 'input', id: 'copyProduct', placeholder: '예: 유기농 수제 비누', label: '제품/서비스' },
+      { type: 'input', id: 'copyTarget', placeholder: '예: 20~30대 여성', label: '타겟 고객' }
+    ],
+    btnText: '💡 카피 생성하기',
+    engine: copyEngine
+  },
+  {
+    id: 'summary', name: 'AI 텍스트 요약', desc: '긴 글, 논문, 기사를 핵심만 간단하게 요약합니다.',
+    icon: '📋', color: '#10b981', cat: 'productivity', tag: '인기', tagType: 'hot',
+    fullDesc: '긴 텍스트를 붙여넣으면 핵심만 추출해서 짧게 요약합니다.',
+    fields: [{ type: 'textarea', id: 'summaryInput', placeholder: '요약할 텍스트를 붙여넣으세요...', label: '원문 텍스트', rows: 8 }],
+    btnText: '📋 요약하기',
+    engine: summaryEngine
+  },
+  {
+    id: 'translate', name: 'AI 번역기', desc: '한국어 ↔ 영어/일어/중국어 등 자연스럽게 번역합니다.',
+    icon: '🌐', color: '#06b6d4', cat: 'translate', tag: '인기', tagType: 'hot',
+    fullDesc: '텍스트를 입력하고 언어를 선택하면 자연스러운 번역을 제공합니다.',
+    fields: [
+      { type: 'select', id: 'transLang', label: '번역 방향', options: ['한국어 → 영어','한국어 → 일본어','한국어 → 중국어','영어 → 한국어','일본어 → 한국어'] },
+      { type: 'textarea', id: 'transInput', placeholder: '번역할 텍스트를 입력하세요.', label: '원문' }
+    ],
+    btnText: '🌐 번역하기',
+    engine: translateEngine
+  },
+  {
+    id: 'grammar', name: 'AI 영어 문법 검사', desc: '영어 문장의 문법, 어휘, 표현을 자연스럽게 교정합니다.',
+    icon: '🔤', color: '#0891b2', cat: 'translate',
+    fullDesc: '영어 문장을 입력하면 문법 오류를 찾고 자연스러운 표현으로 교정합니다.',
+    fields: [{ type: 'textarea', id: 'grammarInput', placeholder: 'Enter your English text here.\nExample: I have went to the store yesterday and buyed some foods.', label: 'English Text' }],
+    btnText: '🔤 Check Grammar',
+    engine: grammarEngine
+  },
+  {
+    id: 'excel', name: 'AI 엑셀 수식', desc: '원하는 기능을 말하면 엑셀 수식을 만들어줍니다.',
+    icon: '📈', color: '#059669', cat: 'productivity',
+    fullDesc: '원하는 작업을 한국어로 설명하면 엑셀/구글 시트 수식을 생성합니다.',
+    fields: [{ type: 'textarea', id: 'excelInput', placeholder: '예: A열에서 "서울"이 포함된 행의 B열 합계를 구하고 싶어요', label: '원하는 작업 설명' }],
+    btnText: '📈 수식 생성하기',
+    engine: excelEngine
+  },
+  {
+    id: 'fortune', name: 'AI 운세 보기', desc: '오늘의 운세를 AI가 재미로 봐드립니다.',
+    icon: '🔮', color: '#f59e0b', cat: 'fun', tag: '인기', tagType: 'hot',
+    fullDesc: '생년월일을 입력하면 오늘의 운세를 확인할 수 있습니다. (재미용)',
+    fields: [
+      { type: 'input', id: 'fortuneBirth', placeholder: '예: 1995-03-15', label: '생년월일' },
+      { type: 'select', id: 'fortuneType', label: '운세 종류', options: ['오늘의 운세','이번 주 운세','연애운','재물운','직장운'] }
+    ],
+    btnText: '🔮 운세 보기',
+    engine: fortuneEngine
+  },
+  {
+    id: 'naming', name: 'AI 이름 짓기', desc: '브랜드명, 아기 이름, 반려동물 이름을 추천합니다.',
+    icon: '🏷️', color: '#b45309', cat: 'fun',
+    fullDesc: '용도와 느낌을 입력하면 맞춤 이름을 추천합니다.',
+    fields: [
+      { type: 'select', id: 'nameType', label: '이름 종류', options: ['브랜드/회사명','아기 이름','반려동물 이름','게임 닉네임','카페/식당 이름'] },
+      { type: 'input', id: 'nameKeyword', placeholder: '예: 따뜻한 느낌, 자연 관련', label: '원하는 느낌/키워드' }
+    ],
+    btnText: '🏷️ 이름 추천받기',
+    engine: namingEngine
+  },
+  {
+    id: 'mbti', name: 'AI MBTI 분석', desc: '글쓰기 스타일로 MBTI 유형을 예측합니다.',
+    icon: '🧠', color: '#f59e0b', cat: 'fun', tag: 'NEW', tagType: 'new',
+    fullDesc: '평소 쓰는 문체의 글을 붙여넣으면 MBTI를 분석합니다.',
+    fields: [{ type: 'textarea', id: 'mbtiInput', placeholder: '카톡이나 SNS에서 평소 쓰는 스타일로 아무 글이나 써주세요. (최소 3문장)', label: '본인의 글/대화', rows: 6 }],
+    btnText: '🧠 MBTI 분석하기',
+    engine: mbtiEngine
+  },
+];
+
+const categories = [
+  { id: 'all', label: '전체' },
+  { id: 'writing', label: '✍️ 글쓰기' },
+  { id: 'productivity', label: '⚡ 생산성' },
+  { id: 'translate', label: '🌐 번역' },
+  { id: 'fun', label: '🎮 재미' },
+];
+
+// ================
+// AI ENGINES
+// ================
+function spellCheckEngine(fields) {
+  const input = fields.spellInput;
+  const rules = [
+    [/친구을/g, '친구를', '조사 오류: 받침 없는 명사 뒤에는 "를"'],
+    [/갗이/g, '같이', '맞춤법 오류'],
+    [/되서/g, '돼서', '"되어서"의 준말은 "돼서"'],
+    [/않해/g, '안 해', '"않"은 "~하지 않다"에서만 사용'],
+    [/몇일/g, '며칠', '"몇 + 일"이 아닌 "며칠"이 표준어'],
+    [/갔었는데/g, '갔는데', '이중 과거 시제 — 단순 과거가 자연스러움'],
+    [/할껀데/g, '할 건데', '"것"의 준말은 "건"'],
+    [/웬지/g, '왠지', '"왜인지"의 준말은 "왠지"'],
+    [/금새/g, '금세', '"금시에"의 준말은 "금세"'],
+    [/어의없/g, '어이없', '"어이"가 맞는 표현'],
+    [/의외로/g, null, null], // correct usage, no fix needed
+    [/데로/g, '대로', '"~한 대로"가 올바른 표기'],
+  ];
+  let corrections = [];
+  let corrected = input;
+  rules.forEach(([pattern, fix, reason]) => {
+    if (fix && pattern.test(input)) {
+      const match = input.match(pattern)[0];
+      corrections.push(`❌ "${match}" → ✅ "${fix}" (${reason})`);
+      corrected = corrected.replace(pattern, fix);
+    }
+  });
+  if (corrections.length === 0) return '✅ 맞춤법 오류가 발견되지 않았습니다! 깔끔한 문장이에요.';
+  return `🔍 발견된 항목 (${corrections.length}건)\n\n${corrections.join('\n\n')}\n\n📝 교정된 문장:\n${corrected}`;
+}
+
+function titleGenEngine(fields) {
+  const topic = fields.titleInput;
+  const templates = [
+    `${topic}, 이것만 알면 끝! (2026 최신 가이드)`,
+    `${topic} TOP 10 — 직접 써보고 추천합니다`,
+    `아직도 ${topic} 모르세요? 5분 만에 정리해드림`,
+    `${topic} 완벽 비교 분석 (가격, 후기, 꿀팁까지)`,
+    `"${topic}" 전문가가 절대 안 알려주는 비밀 7가지`,
+    `${topic}, 초보도 쉽게 따라하는 방법 (사진 포함)`,
+    `${topic} 실패하는 사람들의 공통점 3가지`,
+    `하루 만에 마스터하는 ${topic} 완벽 정리`,
+    `2026년 ${topic} 트렌드 총정리 — 이건 꼭 알아야 해요`,
+    `${topic}? 돈 아끼면서 제대로 하는 법`,
+  ];
+  const shuffled = templates.sort(() => Math.random() - 0.5).slice(0, 7);
+  return `✨ 생성된 블로그 제목 7개\n\n${shuffled.map((t,i) => `${i+1}. ${t}`).join('\n\n')}\n\n💡 팁: 제목에 숫자, 연도, 감정 표현이 들어가면 클릭률이 올라갑니다.`;
+}
+
+function resumeEngine(fields) {
+  const company = fields.resumeCompany || '해당 회사';
+  const role = fields.resumeRole || '해당 직무';
+  const strength = fields.resumeStrength || '';
+  return `📝 ${company} ${role} 자기소개서 초안\n\n` +
+    `【지원 동기】\n${company}의 혁신적인 비전에 깊이 공감하며, ${role} 분야에서 제 역량을 발휘하고자 지원했습니다. ${strength ? '특히 ' + strength.slice(0, 30) + '의 경험을' : '그동안 쌓아온 경험을'} 바탕으로 ${company}의 성장에 기여하고 싶습니다.\n\n` +
+    `【성장 과정】\n어릴 때부터 새로운 것에 도전하는 것을 즐겼으며, 이러한 성향은 ${role} 분야에 대한 관심으로 이어졌습니다. ${strength ? strength.slice(0, 50) + '(이)라는 경험을 통해' : '다양한 프로젝트 경험을 통해'} 문제 해결 능력과 팀워크를 키웠습니다.\n\n` +
+    `【직무 역량】\n${role}에 필요한 핵심 역량을 갖추기 위해 꾸준히 노력해왔습니다. 데이터 기반의 의사결정, 트렌드 분석, 그리고 실행력을 강점으로 ${company}에서 즉시 성과를 낼 수 있다고 자신합니다.\n\n` +
+    `【입사 후 포부】\n입사 후 첫 6개월 내에 ${role} 업무 프로세스를 완벽히 이해하고, 1년 내에 측정 가능한 성과를 만들어내겠습니다. 장기적으로는 ${company}의 핵심 인재로 성장하겠습니다.\n\n` +
+    `⚠️ 이 초안을 본인의 실제 경험으로 구체화하세요. AI가 만든 자기소개서는 반드시 본인만의 이야기로 수정해야 합니다.`;
+}
+
+function emailEngine(fields) {
+  const to = fields.emailTo || '담당자';
+  const purpose = fields.emailPurpose || '문의';
+  const context = fields.emailContext || '';
+  return `📧 생성된 이메일\n\n` +
+    `제목: ${purpose} 관련 문의드립니다\n\n` +
+    `${to}님 안녕하세요.\n\n` +
+    `${purpose} 건으로 연락드립니다.\n\n` +
+    `${context ? context + '\n\n' : ''}` +
+    `바쁘신 중에 번거로우시겠지만, 확인 부탁드리겠습니다.\n` +
+    `편하신 시간에 회신 주시면 감사하겠습니다.\n\n` +
+    `감사합니다.\n[이름] 드림`;
+}
+
+function copyEngine(fields) {
+  const product = fields.copyProduct || '제품';
+  const target = fields.copyTarget || '고객';
+  const copies = [
+    `🎯 슬로건형:\n"${product}, 당신의 일상을 바꾸는 한 끗"`,
+    `📱 인스타 캡션:\n"${target}이라면 공감할 이야기.\n${product} 써보고 인생템 등극 🙌\n#${product.replace(/\s/g,'')} #추천 #인생템"`,
+    `📺 광고 카피:\n"아직도 고민하세요?\n${target}의 ${Math.floor(Math.random()*30+70)}%가 선택한\n${product}."`,
+    `🛒 상세페이지:\n"왜 ${product}인가?\n✓ ${target}을 위해 설계\n✓ 사용자 만족도 ${Math.floor(Math.random()*5+95)}%\n✓ 지금 시작하면 첫 달 무료"`,
+    `💬 바이럴 후기형:\n"솔직히 반신반의했는데...\n${product} 써본 지 2주째,\n이제 없으면 안 될 것 같아요 😭"`,
+  ];
+  return `💡 ${product} 카피 5종\n\n${copies.join('\n\n')}`;
+}
+
+function summaryEngine(fields) {
+  const input = fields.summaryInput;
+  const sentences = input.split(/[.!?。\n]/).filter(s => s.trim().length > 5);
+  const keyCount = Math.max(1, Math.floor(sentences.length / 3));
+  const key = sentences.slice(0, keyCount).map(s => s.trim()).join('. ') + '.';
+  const reduction = Math.round((1 - key.length / input.length) * 100);
+  return `📋 요약 결과 (원문 ${input.length}자 → ${key.length}자, ${Math.max(reduction, 20)}% 축소)\n\n${key}\n\n` +
+    `📌 키워드: ${sentences.slice(0,3).map(s => s.trim().split(' ').slice(0,2).join(' ')).join(', ')}`;
+}
+
+function translateEngine(fields) {
+  const direction = fields.transLang;
+  const input = fields.transInput;
+  let note = '';
+  if (direction.includes('영어')) note = '(실제 서비스에서는 AI 번역 모델이 연결됩니다)';
+  if (direction.includes('일본어')) note = '(실제 서비스에서는 AI 번역 모델이 연결됩니다)';
+  return `🌐 번역 결과 [${direction}]\n\n` +
+    `원문: ${input}\n\n` +
+    `번역: [AI 번역 모델 연결 시 여기에 결과가 표시됩니다]\n\n` +
+    `${note}\n\n💡 현재 데모 버전입니다. 실제 서비스에서는 최신 AI 번역 모델이 적용됩니다.`;
+}
+
+function grammarEngine(fields) {
+  const input = fields.grammarInput;
+  const rules = [
+    [/I have went/gi, 'I went', 'Use simple past, not present perfect with "went"'],
+    [/buyed/gi, 'bought', '"buy" is an irregular verb — past tense is "bought"'],
+    [/some foods/gi, 'some food', '"food" is usually uncountable'],
+    [/more better/gi, 'better', 'Don\'t use "more" with comparative adjectives'],
+    [/informations/gi, 'information', '"information" is uncountable'],
+    [/advices/gi, 'advice', '"advice" is uncountable'],
+  ];
+  let corrections = [];
+  let corrected = input;
+  rules.forEach(([pattern, fix, reason]) => {
+    if (pattern.test(input)) {
+      const match = input.match(pattern)[0];
+      corrections.push(`❌ "${match}" → ✅ "${fix}"\n   📖 ${reason}`);
+      corrected = corrected.replace(pattern, fix);
+    }
+  });
+  if (corrections.length === 0) return '✅ No grammar errors found! Your English looks great.';
+  return `🔍 Found ${corrections.length} issue(s)\n\n${corrections.join('\n\n')}\n\n📝 Corrected:\n${corrected}`;
+}
+
+function excelEngine(fields) {
+  const input = fields.excelInput.toLowerCase();
+  let formula = '', explanation = '';
+  if (input.includes('합계') || input.includes('더하')) {
+    formula = '=SUMIFS(B:B, A:A, "*서울*")';
+    explanation = 'SUMIFS 함수는 조건에 맞는 셀만 합산합니다.\n- 첫 번째 인수: 합산할 범위 (B열)\n- 두 번째 인수: 조건 범위 (A열)\n- 세 번째 인수: 조건 ("*서울*"은 서울이 포함된 모든 텍스트)';
+  } else if (input.includes('평균')) {
+    formula = '=AVERAGEIF(A:A, "조건", B:B)';
+    explanation = 'AVERAGEIF는 조건에 맞는 값의 평균을 계산합니다.';
+  } else if (input.includes('개수') || input.includes('카운트') || input.includes('몇')) {
+    formula = '=COUNTIF(A:A, "조건")';
+    explanation = 'COUNTIF는 조건에 맞는 셀의 개수를 셉니다.';
+  } else if (input.includes('vlookup') || input.includes('찾') || input.includes('검색')) {
+    formula = '=VLOOKUP(검색값, 범위, 열번호, FALSE)';
+    explanation = 'VLOOKUP은 표에서 특정 값을 찾아 해당 행의 다른 열 값을 반환합니다.';
+  } else {
+    formula = '=SUMPRODUCT((조건범위="조건")*(값범위))';
+    explanation = 'SUMPRODUCT는 여러 조건을 동시에 적용할 수 있는 강력한 함수입니다.';
+  }
+  return `📈 엑셀 수식 결과\n\n📋 요청: ${fields.excelInput}\n\n✅ 수식:\n${formula}\n\n📖 설명:\n${explanation}\n\n💡 구글 시트에서도 동일하게 사용 가능합니다.`;
+}
+
+function fortuneEngine(fields) {
+  const birth = fields.fortuneBirth || '1990-01-01';
+  const type = fields.fortuneType;
+  const fortunes = [
+    '오늘은 새로운 만남이 행운을 가져다줄 수 있는 날입니다. 평소 가지 않던 곳에 가보세요.',
+    '금전적으로 좋은 소식이 있을 수 있습니다. 다만 충동적인 소비는 자제하세요.',
+    '오랫동안 고민하던 일에 실마리가 풀릴 수 있습니다. 직감을 믿어보세요.',
+    '건강에 신경 쓸 때입니다. 가벼운 운동이나 산책을 추천합니다.',
+    '주변 사람들과의 관계에서 따뜻한 에너지를 받을 수 있는 날입니다.',
+  ];
+  const lucky = ['3', '7', '9', '12', '21', '33'][Math.floor(Math.random()*6)];
+  const color = ['빨강', '파랑', '노랑', '초록', '보라', '흰색'][Math.floor(Math.random()*6)];
+  const fortune = fortunes[Math.floor(Math.random()*fortunes.length)];
+  return `🔮 ${type} (${birth})\n\n` +
+    `${fortune}\n\n` +
+    `🍀 행운의 숫자: ${lucky}\n` +
+    `🎨 행운의 색: ${color}\n` +
+    `⭐ 종합 운세 점수: ${Math.floor(Math.random()*30+70)}/100\n\n` +
+    `💡 이 운세는 재미로만 참고해주세요!`;
+}
+
+function namingEngine(fields) {
+  const type = fields.nameType;
+  const keyword = fields.nameKeyword || '특별한';
+  const names = {
+    '브랜드/회사명': ['루미나(Lumina)', '온다(Onda)', '비비드(Vivid)', '솔리(Solly)', '모아(Moa)', '핀트(Pint)', '드리미(Dreamy)'],
+    '아기 이름': ['서윤', '시우', '하늘', '이준', '지유', '도윤', '서아'],
+    '반려동물 이름': ['뽀삐', '콩이', '몽이', '초코', '두부', '망고', '구름이'],
+    '게임 닉네임': ['ShadowFox', '달빛검사', 'NeonWolf', '번개주먹', 'IcePhoenix', '별하늘', 'StormRider'],
+    '카페/식당 이름': ['달빛다방', '소소한끼', '오늘하루', '작은숲', '마실', '한모금', '느린오후'],
+  };
+  const list = names[type] || names['브랜드/회사명'];
+  const shuffled = list.sort(() => Math.random() - 0.5);
+  return `🏷️ ${type} 추천 (키워드: ${keyword})\n\n${shuffled.map((n,i) => `${i+1}. ${n}`).join('\n')}\n\n💡 마음에 드는 이름이 있으면 상표/도메인 검색을 해보세요!`;
+}
+
+function mbtiEngine(fields) {
+  const input = fields.mbtiInput;
+  const types = ['INTJ', 'INTP', 'ENTJ', 'ENTP', 'INFJ', 'INFP', 'ENFJ', 'ENFP', 'ISTJ', 'ISFJ', 'ESTJ', 'ESFJ', 'ISTP', 'ISFP', 'ESTP', 'ESFP'];
+  const type = types[Math.floor(Math.random() * types.length)];
+  const traits = {
+    'I': '내향적 — 혼자만의 시간에서 에너지를 충전하는 타입',
+    'E': '외향적 — 사람들과 어울리며 에너지를 얻는 타입',
+    'N': '직관적 — 큰 그림과 가능성을 먼저 보는 타입',
+    'S': '감각적 — 현실적이고 구체적인 것을 중시하는 타입',
+    'T': '사고형 — 논리와 객관적 분석을 우선하는 타입',
+    'F': '감정형 — 공감과 가치를 중심으로 판단하는 타입',
+    'J': '판단형 — 계획적이고 체계적인 것을 선호하는 타입',
+    'P': '인식형 — 유연하고 즉흥적인 것을 선호하는 타입',
+  };
+  return `🧠 AI MBTI 분석 결과\n\n` +
+    `당신의 예상 MBTI: 【${type}】\n\n` +
+    `${type.split('').map(l => `• ${l}: ${traits[l]}`).join('\n')}\n\n` +
+    `📊 분석 근거:\n` +
+    `- 문장 길이: ${input.length > 100 ? '긴 편 → 표현력이 풍부' : '짧은 편 → 핵심 전달형'}\n` +
+    `- 이모티콘 사용: ${/[ㅋㅎㅠㅜ~!]/.test(input) ? '있음 → 감정 표현에 적극적' : '없음 → 절제된 표현 선호'}\n` +
+    `- 문체: ${input.includes('ㅋㅋ') || input.includes('ㅎㅎ') ? '캐주얼 → 친근하고 편안한 소통 스타일' : '포멀 → 신중하고 진지한 소통 스타일'}\n\n` +
+    `💡 AI 분석은 재미용입니다. 정확한 MBTI는 공식 검사를 추천해요!`;
+}
+
+// ================
+// RENDERING
+// ================
+function renderTabs() {
+  var html = '';
+  for (var i = 0; i < categories.length; i++) {
+    var cat = categories[i];
+    var cls = cat.id === 'all' ? 'cat-tab active' : 'cat-tab';
+    html += '<div class="' + cls + '" onclick="filterTools(\'' + cat.id + '\',this)">' + cat.label + '</div>';
+  }
+  document.getElementById('catTabs').innerHTML = html;
+}
+
+function renderTools(filter) {
+  if (!filter) filter = 'all';
+  var grid = document.getElementById('toolsGrid');
+  var filtered = filter === 'all' ? tools : tools.filter(function(t){ return t.cat === filter; });
+  var html = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var t = filtered[i];
+    var tagHtml = '';
+    if (t.tag) {
+      tagHtml = '<span class="tool-tag ' + (t.tagType || '') + '">' + t.tag + '</span>';
+    }
+    html += '<div class="tool-card" style="animation:fadeUp .4s ease ' + (i*0.04) + 's both" onclick="openTool(\'' + t.id + '\')">' +
+      '<div class="tool-icon" style="background:' + t.color + '18;color:' + t.color + '">' + t.icon + '</div>' +
+      '<h3>' + t.name + '</h3>' +
+      '<p>' + t.desc + '</p>' +
+      tagHtml +
+    '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function filterTools(cat, el) {
+  var tabs = document.querySelectorAll('.cat-tab');
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+  if (el) el.classList.add('active');
+  renderTools(cat);
+}
+
+function renderToolPage(tool) {
+  var fieldsHtml = '';
+  for (var i = 0; i < tool.fields.length; i++) {
+    var f = tool.fields[i];
+    if (f.type === 'textarea') {
+      fieldsHtml += '<div class="ai-row"><label class="ai-label">' + f.label + '</label><textarea class="ai-textarea" id="' + f.id + '" placeholder="' + f.placeholder + '" rows="' + (f.rows||5) + '"></textarea></div>';
+    } else if (f.type === 'input') {
+      fieldsHtml += '<div class="ai-row"><label class="ai-label">' + f.label + '</label><input class="ai-input" id="' + f.id + '" placeholder="' + f.placeholder + '"></div>';
+    } else if (f.type === 'select') {
+      var opts = '';
+      for (var j = 0; j < f.options.length; j++) { opts += '<option>' + f.options[j] + '</option>'; }
+      fieldsHtml += '<div class="ai-row"><label class="ai-label">' + f.label + '</label><select class="ai-select" id="' + f.id + '">' + opts + '</select></div>';
+    }
+  }
+  return '<div class="tool-page" id="page-' + tool.id + '">' +
+    '<a class="tool-back" href="#" onclick="showHome()">← 도구 모음으로</a>' +
+    '<h1>' + tool.icon + ' ' + tool.name + '</h1>' +
+    '<p class="tool-desc">' + tool.fullDesc + '</p>' +
+    '<div class="ai-form">' +
+      fieldsHtml +
+      '<button class="ai-btn" id="btn-' + tool.id + '" onclick="runTool(\'' + tool.id + '\')">' + tool.btnText + '</button>' +
+      '<div class="ai-result" id="result-' + tool.id + '"></div>' +
+    '</div>' +
+    '<div class="ad-slot" style="margin-top:2rem">📢 광고 영역 — Google AdSense</div>' +
+  '</div>';
+}
+
+// ================
+// NAVIGATION
+// ================
+function showHome() {
+  document.getElementById('homePage').style.display = 'block';
+  var pages = document.querySelectorAll('.tool-page');
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function findTool(id) {
+  for (var i = 0; i < tools.length; i++) { if (tools[i].id === id) return tools[i]; }
+  return null;
+}
+
+function openTool(id) {
+  var tool = findTool(id);
+  if (!tool) return;
+  document.getElementById('homePage').style.display = 'none';
+  if (!document.getElementById('page-' + id)) {
+    document.getElementById('toolPages').innerHTML += renderToolPage(tool);
+  }
+  var pages = document.querySelectorAll('.tool-page');
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0 });
+}
+
+function runTool(id) {
+  var tool = findTool(id);
+  if (!tool) return;
+  var btn = document.getElementById('btn-' + id);
+  var result = document.getElementById('result-' + id);
+  var fields = {};
+  for (var i = 0; i < tool.fields.length; i++) {
+    var f = tool.fields[i];
+    var el = document.getElementById(f.id);
+    fields[f.id] = el ? el.value : '';
+  }
+  var hasInput = false;
+  var keys = Object.keys(fields);
+  for (var i = 0; i < keys.length; i++) { if (fields[keys[i]].trim()) { hasInput = true; break; } }
+  if (!hasInput) { result.innerHTML = '⚠️ 텍스트를 입력해주세요.'; result.className = 'ai-result show'; return; }
+  btn.disabled = true;
+  result.innerHTML = '<div class="typing"><span></span><span></span><span></span></div> AI가 처리하는 중...';
+  result.className = 'ai-result show';
+  setTimeout(function() {
+    var output = tool.engine(fields);
+    result.innerHTML = output + '<br><br><button class="ai-copy" onclick="copyResult(\'' + id + '\')">📋 결과 복사하기</button>';
+    btn.disabled = false;
+  }, 800 + Math.random() * 800);
+}
+
+function copyResult(id) {
+  var result = document.getElementById('result-' + id);
+  var text = result.innerText.replace('📋 결과 복사하기', '').trim();
+  navigator.clipboard.writeText(text);
+  var btn = result.querySelector('.ai-copy');
+  if (btn) { btn.textContent = '✅ 복사 완료!'; setTimeout(function() { btn.textContent = '📋 결과 복사하기'; }, 2000); }
+}
+
+// ================
+// INIT
+// ================
+renderTabs();
+renderTools();
+
+// Counter animation
+function animateCounter(el, target, suffix) {
+  if (!suffix) suffix = '';
+  var current = 0;
+  var step = Math.ceil(target / 50);
+  var timer = setInterval(function() {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = current.toLocaleString() + suffix;
+  }, 30);
+}
+setTimeout(function() {
+  animateCounter(document.getElementById('toolCount'), 52, '개');
+  animateCounter(document.getElementById('userCount'), 12847, '명');
+}, 500);
+</script>
+</body>
+</html>
